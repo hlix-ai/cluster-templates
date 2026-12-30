@@ -1,0 +1,4 @@
+description: Client requests from the portal go through the normal cycle, then the client says yes before the agency merges.
+extends: coding
+blueprint:
+  use: client-delivery

@@ -1,0 +1,6 @@
+description: Only a review. Your own flow builds and merges.
+stages:
+  review:
+    description: The review agent runs the app on its own Desktop, uses it as a person would, and records what it did.
+    agent: review-agent
+    to: end

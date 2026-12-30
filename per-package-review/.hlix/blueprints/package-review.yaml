@@ -1,0 +1,10 @@
+description: One review agent for each package.
+stages:
+  web:
+    description: Review the changes in the web package.
+    agent: web-review-agent
+    to: api
+  api:
+    description: Review the changes in the api package.
+    agent: api-review-agent
+    to: end

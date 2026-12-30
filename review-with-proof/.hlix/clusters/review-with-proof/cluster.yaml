@@ -1,0 +1,13 @@
+description: Reviews each pull request by using the running app and keeps the recording on the review.
+extends: coding
+blueprint:
+  use: review-only
+triggers:
+  - name: pull-request
+    connector: github
+    event: pull_request_labeled
+    filter:
+      labels: [hlix-review]
+    prompt: >-
+      A pull request was labeled hlix-review. Review its head: run the app, use it as a person would,
+      and report the steps you took.

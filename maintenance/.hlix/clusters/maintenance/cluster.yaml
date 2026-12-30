@@ -1,0 +1,15 @@
+description: Keeps a project healthy on a clock, so nobody has to ask.
+extends: coding
+triggers:
+  - name: dependency-updates
+    schedule: 0 6 * * 1
+    prompt: >-
+      Update the dependencies that have a new patch or minor version. Run the checks. Open one pull request.
+  - name: security-fixes
+    schedule: 0 6 1 * *
+    prompt: >-
+      Find the dependencies with a known security advisory and fix them. Open one pull request that names each advisory.
+  - name: nightly-check
+    schedule: 0 2 * * *
+    prompt: >-
+      Run the project's checks on the default branch. If one fails, find the cause and open a pull request that fixes it.

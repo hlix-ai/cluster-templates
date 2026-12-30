@@ -1,0 +1,9 @@
+description: A new error from monitoring becomes a pull request that fixes it.
+extends: coding
+triggers:
+  - name: new-error
+    connector: posthog
+    event: issue_created
+    prompt: >-
+      Monitoring reports a new error. Find where it comes from, write a test that fails because of it,
+      fix it, and open a pull request that names the error.

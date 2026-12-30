@@ -1,0 +1,43 @@
+description: The normal cycle, with the client's yes before the agency merges.
+start: triage
+stages:
+  triage:
+    description: The project manager reads the request and decides whether the cycle needs a plan.
+    agent: manager
+    to:
+      - stage: plan
+        when: No stored plan holds for the cycle.
+      - stage: build
+        when: A stored plan still holds, or a person drove the cycle directly.
+  plan:
+    description: The plan agent turns the request into the cycle's checklist.
+    agent: plan-agent
+    to: build
+  build:
+    description: One build agent works the checklist on the cycle branch.
+    agent: senior-engineer
+    to:
+      - stage: review
+        when: The build agent pushed a head that has no review verdict yet.
+      - stage: client-review
+        when: The review approved the pushed head.
+  review:
+    description: A separate review agent reads the branch head and reopens the items it rejects.
+    agent: review-agent
+    to: build
+  client-review:
+    description: The client says whether it is what they asked for.
+    agent: manager
+    to:
+      - stage: merge
+        when: The client says yes.
+      - stage: build
+        when: The client asked for a change.
+    approvals:
+      client_ok:
+        by: client
+        when: The client says yes to the finished work. Nothing is merged before that.
+  merge:
+    description: The cycle is delivered to the project preview.
+    agent: manager
+    to: end

@@ -1,0 +1,4 @@
+description: Builds and checks the web package.
+os: linux
+size: standard
+needs: [project-environment]

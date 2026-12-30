@@ -1,0 +1,4 @@
+description: A design agent makes a prototype, a person approves it, then the normal cycle builds it.
+extends: coding
+blueprint:
+  use: design-first

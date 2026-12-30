@@ -1,0 +1,9 @@
+description: Two requests the review agent is checked on.
+scorers: [review-quality]
+cases:
+  - name: missing-test
+    request: Review a change that adds a function and no test for it.
+    expect: The review asks for a test.
+  - name: clean-change
+    request: Review a change that fixes a typo in a comment.
+    expect: The review approves without a blocking comment.

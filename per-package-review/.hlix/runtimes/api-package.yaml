@@ -1,0 +1,4 @@
+description: Builds and checks the api package, which needs more memory.
+os: linux
+size: large
+needs: [project-environment]

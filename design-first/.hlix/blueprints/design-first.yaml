@@ -1,0 +1,38 @@
+description: A prototype first. A person approves it, then the normal cycle builds it.
+start: design
+stages:
+  design:
+    description: The design agent makes a clickable prototype on the canvas. It never builds the app.
+    agent: design-agent
+    to: approve
+  approve:
+    description: A person looks at the prototype.
+    agent: manager
+    to:
+      - stage: plan
+        when: The prototype is approved.
+      - stage: design
+        when: The person asked for a change to the prototype.
+    approvals:
+      prototype_ok:
+        when: A person approves the prototype before any code is written.
+  plan:
+    description: The plan agent turns the prototype into the checklist.
+    agent: plan-agent
+    to: build
+  build:
+    description: One build agent builds what the prototype shows.
+    agent: senior-engineer
+    to: review
+  review:
+    description: A review agent checks the work against the prototype.
+    agent: review-agent
+    to:
+      - stage: build
+        when: The review found a problem.
+      - stage: merge
+        when: The work matches the prototype and passes review.
+  merge:
+    description: The project manager merges the cycle into the preview.
+    agent: manager
+    to: end

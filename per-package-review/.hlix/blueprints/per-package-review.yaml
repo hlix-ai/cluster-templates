@@ -1,0 +1,27 @@
+description: The normal cycle, with a review for each package.
+start: triage
+stages:
+  triage:
+    description: The project manager reads the request and decides which packages it touches.
+    agent: manager
+    to: plan
+  plan:
+    description: The plan agent turns the request into the checklist.
+    agent: plan-agent
+    to: build
+  build:
+    description: One build agent works the checklist.
+    agent: senior-engineer
+    to: review
+  review:
+    description: Each package is reviewed on its own machine.
+    use: package-review
+    to:
+      - stage: build
+        when: A review found a problem.
+      - stage: merge
+        when: Every package passed.
+  merge:
+    description: The project manager merges the cycle into the preview.
+    agent: manager
+    to: end

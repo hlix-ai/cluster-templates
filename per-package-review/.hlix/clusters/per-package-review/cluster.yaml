@@ -1,0 +1,4 @@
+description: A review for each package, each on a machine sized for it.
+extends: coding
+blueprint:
+  use: per-package-review

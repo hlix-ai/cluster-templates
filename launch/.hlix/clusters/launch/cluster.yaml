@@ -1,0 +1,10 @@
+description: Drafts outreach about what you shipped, to the people who should hear it.
+extends: growth
+triggers:
+  - name: on-coding-merge
+    connector: hlix
+    event: cycle_merged
+    filter:
+      cluster: coding
+    prompt: >-
+      A cycle of the coding cluster merged into the preview. Research buyers and draft outreach about what shipped.

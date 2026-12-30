@@ -1,0 +1,16 @@
+description: Turns a labeled GitHub issue or a Linear issue given to hlix into a pull request.
+extends: coding
+triggers:
+  - name: labeled-issue
+    connector: github
+    event: issue_labeled
+    filter:
+      labels: [hlix]
+    prompt: >-
+      A maintainer labeled an issue hlix. Read the issue, restate the deliverable, and build it.
+      Post progress as comments on the issue.
+  - name: linear-issue
+    connector: linear
+    event: issue_assigned
+    prompt: >-
+      A person gave a Linear issue to hlix. Read the issue, restate the deliverable, and build it.
